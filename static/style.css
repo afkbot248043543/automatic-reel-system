@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Noto Sans Devanagari", sans-serif;
+  background:#0d0d17; color:#ececf4; padding:20px; max-width:1240px; margin-inline:auto; }
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+h1 { margin:0; font-size:34px; letter-spacing:1px; }
+h2 { margin-top:0; font-size:21px; }
+.sub { color:#a7a7c2; margin:6px 0 0; }
+.card { background:#17172a; border:1px solid #2a2a48; border-radius:16px;
+  padding:20px; margin:18px 0; }
+.banner { border-radius:12px; padding:14px 18px; margin:16px 0; line-height:1.5; }
+.banner.warn { background:#3a2405; border:1px solid #ff9100; color:#ffd9a8; }
+.banner.ok { background:#0d2b12; border:1px solid #43a047; color:#c8e6c9; }
+label.toggle { display:flex; gap:10px; align-items:flex-start; cursor:pointer;
+  background:#121224; border:1px solid #2a2a48; border-radius:12px; padding:14px; }
+label.toggle input { width:auto; margin-top:3px; transform:scale(1.4); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0; }
+.stat { background:#17172a; border:1px solid #2a2a48; border-radius:14px; padding:16px; }
+.stat b { font-size:30px; display:block; color:#ffb74d; }
+.stat span { color:#a7a7c2; font-size:13px; }
+.pipeline { display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:#8f8fb3; }
+.pipeline span { background:#22223e; color:#ececf4; padding:8px 12px; border-radius:999px; font-size:14px; }
+.btn { background:#26264a; color:#ececf4; border:1px solid #3d3d6e; border-radius:10px;
+  padding:9px 16px; cursor:pointer; font-size:14px; }
+.btn:hover { background:#30305c; }
+.btn.primary { background:#ff9100; border-color:#ff9100; color:#1a1000; font-weight:700; }
+.btn.approve { background:#2e7d32; border-color:#2e7d32; color:#fff; font-weight:700; }
+.btn.reject { background:#5c1a1a; border-color:#8e2f2f; color:#ffcdd2; }
+.btn.big { font-size:17px; padding:14px 22px; }
+.btn:disabled { opacity:.5; cursor:wait; }
+label { display:block; margin:10px 0; font-size:14px; color:#c9c9de; }
+input, select, textarea { width:100%; margin-top:5px; background:#101020; color:#ececf4;
+  border:1px solid #34345c; border-radius:10px; padding:10px; font:inherit; }
+textarea { line-height:1.55; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:800px){ .grid2{grid-template-columns:1fr} }
+.inlineform { display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:14px; align-items:end; }
+@media (max-width:900px){ .inlineform{grid-template-columns:1fr} }
+.hint { color:#9a9ab8; font-size:14px; line-height:1.55; }
+.tablewrap { overflow-x:auto; margin-top:16px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #26264a; vertical-align:top; }
+th { color:#a7a7c2; }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+.badge.hot { background:#ff9100; color:#1a1000; }
+.badge.demo { background:#37474f; color:#cfd8dc; }
+.badge.trial { background:#6a1b9a; color:#f3e5f5; }
+.badge.status-draft { background:#3949ab; color:#fff; }
+.badge.status-approved { background:#2e7d32; color:#fff; }
+.badge.status-rejected { background:#b71c1c; color:#fff; }
+.badge.status-scheduled { background:#00838f; color:#fff; }
+.badge.status-ready { background:#ff9100; color:#1a1000; }
+.draft { border:1px solid #2a2a48; border-radius:14px; padding:16px; margin:14px 0; background:#121224; }
+.draft h3 { margin:0 0 6px; }
+.draft .meta { color:#9a9ab8; font-size:13px; margin-bottom:10px; }
+.draft textarea { min-height:150px; }
+.actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; align-items:center; }
+.actions input[type="datetime-local"] { width:auto; margin:0; }
+.actions input[type="file"] { width:auto; }
+video { width:270px; max-width:100%; border-radius:12px; margin-top:12px; background:#000; }
+pre.log { background:#0a0a14; border:1px solid #26264a; border-radius:12px;
+  padding:14px; white-space:pre-wrap; font-size:13px; line-height:1.6; }
+.channel { border:1px solid #2a2a48; border-radius:14px; padding:16px; margin:12px 0; background:#121224; }
+footer { color:#77779a; font-size:13px; text-align:center; padding:18px; }
+a { color:#ffb74d; }

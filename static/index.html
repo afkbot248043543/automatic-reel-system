@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTOMATIC — Reel Automation System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚡ AUTOMATIC</h1>
+    <p class="sub">Instagram AI automation — scan → outperformer → breakdown → script → render → <b>Approve</b> → auto-publish</p>
+  </div>
+  <button id="nightRunBtn" class="btn primary big">🌙 Night Run chalao</button>
+</header>
+
+<div class="banner warn" id="igBanner">Instagram status check ho raha hai…</div>
+
+<section class="card" id="igCard">
+  <h2>📸 Instagram Auto-Publish</h2>
+  <div id="igStatus" class="hint">Status load ho raha hai…</div>
+  <label class="toggle">
+    <input type="checkbox" id="autoPublishToggle">
+    <b>Auto-publish ON</b> — Approved + scheduled drafts Instagram par apne aap
+    schedule/publish honge. <b>DEMO/silent renders kabhi publish nahi honge</b>
+    (asli voiceover wala render hi jayega). Time nikal gaya ho to reel khud
+    nahi jayegi — "Publish now" tumhe dabana hoga.
+  </label>
+  <div class="actions">
+    <span id="igAccountPick"></span>
+    <button class="btn" id="igSyncBtn">Instagram status refresh + scheduled drafts bhejo</button>
+    <span id="igMsg" class="hint"></span>
+  </div>
+  <h3>Publish log</h3>
+  <div id="publishLog"><p class="hint">Abhi koi publish koshish nahi hui.</p></div>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<section class="card">
+  <h2>Pipeline</h2>
+  <div class="pipeline">
+    <span>1. Niche Scan</span>→<span>2. Outperformer (≥3x)</span>→<span>3. Breakdown</span>→
+    <span>4. VIRAL_METHOD Script</span>→<span>5. Voice + Render</span>→<span>6. Approve</span>→
+    <span>7. Schedule → Instagram Auto-Publish</span>→<span>8. Trial Reels</span>
+  </div>
+  <div id="lastRun"></div>
+</section>
+
+<section class="card">
+  <h2>1–2. Niche Scan + Outperformers</h2>
+  <p class="hint">Reel haath se add karo, CSV import karo, ya Instagram URL se caption/author/likes lao
+  (views khud bharne honge). Ratio = views ÷ creator ke average views. <b>≥3x = outperformer.</b>
+  DEMO data alag se labelled hai.</p>
+  <div class="grid2">
+    <form id="reelForm">
+      <label>Channel <select name="channel_id" id="reelChannel"></select></label>
+      <label>Instagram URL <input name="url" placeholder="https://www.instagram.com/reel/..."></label>
+      <button type="button" class="btn" id="metaBtn">URL se metadata lao</button>
+      <span id="metaMsg" class="hint"></span>
+      <label>Creator <input name="creator" placeholder="@creator"></label>
+      <label>Title <input name="title" placeholder="Reel ka title / topic"></label>
+      <div class="grid3">
+        <label>Views <input name="views" type="number" min="0"></label>
+        <label>Creator avg views <input name="creator_avg_views" type="number" min="0"></label>
+        <label>Likes <input name="likes" type="number" min="0"></label>
+      </div>
+      <label>Comments <input name="comments" type="number" min="0"></label>
+      <label>Transcript (boli gayi lines)
+        <textarea name="transcript" rows="4" placeholder="Har line alag rakho..."></textarea></label>
+      <button class="btn primary" type="submit">Reel add karo</button>
+    </form>
+    <div>
+      <label>CSV import (columns: url,creator,title,views,creator_avg_views,likes,comments,transcript)
+        <textarea id="csvText" rows="7" placeholder="url,creator,title,views,creator_avg_views,likes,comments,transcript"></textarea></label>
+      <button class="btn" id="csvBtn">CSV import karo</button>
+      <span id="csvMsg" class="hint"></span>
+    </div>
+  </div>
+  <div class="tablewrap"><table id="reelsTable"></table></div>
+  <div id="breakdownPanel"></div>
+</section>
+
+<section class="card">
+  <h2>4. VIRAL_METHOD.md — <span id="ruleCount"></span> hook rules</h2>
+  <p class="hint">Yeh system ka brain hai. Edit karke save kar sakte ho; numbered lines hi rules gine jate hain.</p>
+  <textarea id="viralText" rows="14" spellcheck="false"></textarea>
+  <button class="btn primary" id="viralSave">Save karo</button>
+  <span id="viralMsg" class="hint"></span>
+</section>
+
+<section class="card">
+  <h2>Channels + Brain</h2>
+  <div id="channels"></div>
+</section>
+
+<section class="card">
+  <h2>5. Script Generator</h2>
+  <p class="hint"><b>Template-based hai</b> (LLM API key nahi hai) — hook rules + channel brain + chune hue
+  outperformer ke structure par chalta hai. Script banne ke baad edit kar sakte ho, aur
+  <b>script.txt export</b> karke Cartesia mein Atharv voiceover bana sakte ho. Voice clone yahan nahi hai.</p>
+  <form id="scriptForm" class="inlineform">
+    <label>Topic <input name="topic" required placeholder="e.g. Purani haveli ka band kamra"></label>
+    <label>Channel <select name="channel_id" id="scriptChannel"></select></label>
+    <label>Pattern reel (optional) <select name="reel_id" id="scriptReel"></select></label>
+    <button class="btn primary" type="submit">Script banao</button>
+  </form>
+  <span id="scriptMsg" class="hint"></span>
+</section>
+
+<section class="card">
+  <h2>6–8. Drafts — Approve queue, Schedule, Trial Reels</h2>
+  <p class="hint">Draft dekho, script edit karo, voiceover upload karo (ya DEMO silent render),
+  phir <b>Approve</b> dabao — bas wahi ek kaam tumhara hai. Approved ko schedule karo;
+  auto-publish ON + Instagram connected ho to reel Instagram par schedule ho jayegi.
+  DEMO/silent render publish nahi hoga. Package download bhi milta rahega.</p>
+  <div id="drafts"></div>
+</section>
+
+<footer>
+  <p>AUTOMATIC local system • Port 8766 • Data: SQLite (data/automatic.db) •
+  Honest limits README.md mein hain.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
